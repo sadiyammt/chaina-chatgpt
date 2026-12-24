@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="?attr/colorSurface" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="数据与上传设置" android:textSize="25sp" android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface" android:layout_marginBottom="6dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="选择允许应用上传的内容。您可以随时更改这些设置。"
+            android:textSize="14sp" android:textColor="@color/text_secondary" android:layout_marginBottom="18dp" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="14dp"
+            app:cardCornerRadius="22dp" app:cardElevation="2dp" app:strokeWidth="1dp"
+            app:strokeColor="@color/card_stroke">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchExistingFiles" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="上传现有文件"
+                    android:textStyle="bold" android:textSize="16sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="开启：包含手机中符合条件的照片、视频及其他文件。关闭：仅包含设置备份后检测到的文件。"
+                    android:textSize="13sp" android:textColor="@color/text_secondary" android:layout_marginTop="6dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="14dp"
+            app:cardCornerRadius="22dp" app:cardElevation="2dp" app:strokeWidth="1dp"
+            app:strokeColor="@color/card_stroke">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchNotificationLogs" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="上传通知日志"
+                    android:textStyle="bold" android:textSize="16sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="开启后，通知标题和内容可能会发送到已配置的 Cloudflare 日志接口。需要通知访问权限和有效激活。包含 Tk 的通知将被跳过。"
+                    android:textSize="13sp" android:textColor="@color/text_secondary" android:layout_marginTop="6dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnNotificationAccess"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:text="打开通知访问设置"
+                    app:cornerRadius="14dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="您的设置会自动保存。如不希望上传某类数据，请随时关闭对应选项。"
+            android:textSize="12sp" android:textColor="@color/text_secondary" android:layout_marginTop="4dp" />
+    </LinearLayout>
+</ScrollView>

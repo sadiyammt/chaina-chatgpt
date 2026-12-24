@@ -1,0 +1,20 @@
+<resources>
+    <style name="Theme.Orvix" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#5267E8</item>
+        <item name="colorPrimaryVariant">#3548B8</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#20BFA9</item>
+        <item name="colorSecondaryVariant">#139A88</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorAccent">#20BFA9</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#17213A</item>
+        <item name="colorError">#D94B62</item>
+        <item name="android:colorAccent">#20BFA9</item>
+        <item name="android:windowBackground">#F4F6FC</item>
+        <item name="android:statusBarColor">#F4F6FC</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textColorPrimary">#17213A</item>
+    </style>
+</resources>

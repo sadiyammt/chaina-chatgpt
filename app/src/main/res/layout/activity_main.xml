@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:fillViewport="true" android:background="?android:windowBackground">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="12dp"
+            android:paddingBottom="22dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="沃尔泰" android:textSize="25sp" android:textStyle="bold"
+                    android:letterSpacing="0.08" android:textColor="?attr/colorPrimary" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp" android:text="安全存储控制面板"
+                    android:textSize="13sp" android:textColor="@color/text_secondary" />
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenSettings"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="52dp"
+                android:layout_height="48dp" android:text="⚙" android:textSize="20sp" app:cornerRadius="15dp"
+                app:strokeColor="@color/card_stroke" />
+        </LinearLayout>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="18dp"
+            app:cardCornerRadius="22dp" app:cardElevation="2dp" app:cardBackgroundColor="?attr/colorSurface"
+            app:strokeWidth="1dp" app:strokeColor="@color/card_stroke">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:padding="20dp">
+                <View android:id="@+id/statusDot" android:layout_width="13dp" android:layout_height="13dp"
+                    android:background="@drawable/dot_off" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="备份状态" android:textSize="10sp" android:letterSpacing="0.12"
+                        android:textColor="@color/text_secondary" />
+                    <TextView android:id="@+id/txtStatus" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                        android:text="已停止" android:textSize="18sp" android:textStyle="bold"
+                        android:textColor="?attr/colorOnSurface" />
+                </LinearLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="●" android:textSize="16sp" android:textColor="@color/status_on" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="连接设置" android:textSize="18sp" android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface" android:layout_marginBottom="10dp" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="18dp"
+            app:cardCornerRadius="22dp" app:cardElevation="1dp" app:strokeWidth="1dp"
+            app:strokeColor="@color/card_stroke">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Telegram 机器人设置" android:textSize="16sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="14dp" />
+                <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:boxCornerRadiusTopStart="14dp" app:boxCornerRadiusTopEnd="14dp"
+                    app:boxCornerRadiusBottomStart="14dp" app:boxCornerRadiusBottomEnd="14dp"
+                    app:passwordToggleEnabled="true" android:hint="机器人令牌">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/editBotToken"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="13dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:boxCornerRadiusTopStart="14dp" app:boxCornerRadiusTopEnd="14dp"
+                    app:boxCornerRadiusBottomStart="14dp" app:boxCornerRadiusBottomEnd="14dp" android:hint="聊天 ID">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/editChatId"
+                        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnSave"
+                    android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="15dp"
+                    android:text="保存连接" app:cornerRadius="14dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnStart"
+            android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginBottom="11dp"
+            android:text="▶   开始备份" android:textStyle="bold" app:cornerRadius="16dp"
+            app:backgroundTint="@color/status_on" android:textColor="#FFFFFF" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnStop"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+            android:layout_height="54dp" android:text="■   停止备份" android:textStyle="bold"
+            app:cornerRadius="16dp" app:strokeColor="@color/card_stroke" android:textColor="?attr/colorOnSurface" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="22dp" android:gravity="center" android:text="安全备份 · 隐私优先"
+            android:textSize="12sp" android:textColor="@color/text_secondary" />
+    </LinearLayout>
+</ScrollView>

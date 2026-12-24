@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/settingsScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:id="@+id/txtSettingsTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⚙  Settings"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:layout_marginBottom="4dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="管理备份、文件筛选和设备权限"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="18dp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/backupCard"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" app:cardCornerRadius="20dp"
+            app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="@color/card_stroke">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="备份配置" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="8dp" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/checkIncludeExisting" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="上传现有文件（先复制到保险库）"
+                    android:textStyle="bold" android:textSize="15sp"
+                    android:textOn="" android:textOff="" android:showText="false"
+                    app:thumbTint="@color/orvix_switch_thumb"
+                    app:trackTint="@color/orvix_switch_track" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="开启：扫描手机中符合条件的文件，并在上传前复制到 5 GiB 保险库。关闭：仅复制备份设置后检测到的文件。此设置会立即保存。"
+                    android:textSize="12sp" android:textColor="@color/text_secondary"
+                    android:layout_marginBottom="12dp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="现有文件的备份顺序" android:textStyle="bold" android:layout_marginTop="4dp" />
+                <RadioGroup android:id="@+id/radioOrder" android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <RadioButton android:id="@+id/radioOldestFirst" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="从最早到最新" />
+                    <RadioButton android:id="@+id/radioNewestFirst" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="从最新到最早" />
+                </RadioGroup>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="新照片和视频会自动优先处理。"
+                    android:textSize="12sp" android:textColor="@color/text_secondary" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:hint="跳过大于此大小的文件（MB，0 = 不限制）">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editMaxFileSizeMb" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/fileExclusionsCard"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" app:cardCornerRadius="20dp"
+            app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="@color/card_stroke">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="文件排除项" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="8dp" />
+                <CheckBox android:id="@+id/checkSkipImages" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="跳过图片（JPG、PNG 等）" />
+                <CheckBox android:id="@+id/checkSkipVideos" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="跳过视频" />
+                <CheckBox android:id="@+id/checkSkipAudio" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="跳过音频" />
+                <CheckBox android:id="@+id/checkSkipDocuments" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="跳过文档（PDF、DOC、TXT 等）" />
+                <CheckBox android:id="@+id/checkSkipArchives" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="跳过压缩文件（ZIP、RAR 等）" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveFileSettings"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:text="保存备份设置" app:cornerRadius="14dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/permissionCard"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" app:cardCornerRadius="20dp"
+            app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="@color/card_stroke">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="存储与 SIM 卡权限" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="8dp" />
+                <TextView android:id="@+id/txtStoragePermissionStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="存储 / 媒体：正在检查…" android:textStyle="bold" android:paddingVertical="4dp" />
+                <TextView android:id="@+id/txtSimInfo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="SIM 状态：尚未检查" android:textStyle="bold" android:paddingVertical="6dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnReadSimInfo"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="读取 SIM 状态 / 运营商" app:cornerRadius="14dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnGrantPermissions"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="授予下一项权限" app:cornerRadius="14dp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="权限将逐项申请。Android 可能会打开单独的“所有文件访问权限”系统设置页面。"
+                    android:textSize="12sp" android:textColor="@color/text_secondary" android:layout_marginTop="6dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/notificationCard"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" app:cardCornerRadius="20dp"
+            app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="@color/card_stroke">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="通知" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="8dp" />
+                <TextView android:id="@+id/txtPostNotificationStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="应用通知：正在检查…" android:textStyle="bold" android:paddingVertical="4dp" />
+                <TextView android:id="@+id/txtNotificationAccessStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="通知访问：正在检查…" android:textStyle="bold" android:paddingVertical="4dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnNotificationAccess"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                    android:text="启用通知访问" app:cornerRadius="14dp" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchNotificationLogging" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="上传通知日志"
+                    android:textStyle="bold" android:layout_marginTop="10dp"
+                    android:textOn="" android:textOff="" android:showText="false"
+                    app:thumbTint="@color/orvix_switch_thumb"
+                    app:trackTint="@color/orvix_switch_track" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="开启：将通知标题和内容发送到现有 Cloudflare 通知日志接口。关闭：停止收集通知日志。需要通知访问权限和有效激活。包含 Tk 的通知将被跳过。通知日志不会存储在 5 GiB 文件保险库中。"
+                    android:textSize="12sp" android:textColor="@color/text_secondary" android:layout_marginTop="2dp" />
+                <TextView android:id="@+id/txtLoggingStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="通知日志上传：正在检查…" android:textStyle="bold" android:paddingVertical="4dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" app:cardCornerRadius="20dp"
+            app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="@color/card_stroke"
+            android:id="@+id/backgroundCard">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="后台运行与保护" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="8dp" />
+                <TextView android:id="@+id/txtBatteryStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="电池限制：正在检查…" android:textStyle="bold" android:paddingVertical="4dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnBatteryOptimization"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="允许后台运行" app:cornerRadius="14dp" />
+                <TextView android:id="@+id/txtDeviceAdminStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="卸载保护：正在检查…" android:textStyle="bold" android:paddingVertical="4dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnDeviceAdmin"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="启用卸载保护" app:cornerRadius="14dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" app:cardCornerRadius="20dp"
+            app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="@color/card_stroke"
+            android:id="@+id/networkCard">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="网络与启动" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="?attr/colorOnSurface" android:layout_marginBottom="8dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnDataUsage"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="打开流量使用设置" app:cornerRadius="14dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnAutostart"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="打开自启动设置" app:cornerRadius="14dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnRefreshPermissions"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="刷新状态" app:cornerRadius="14dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</ScrollView>

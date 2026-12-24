@@ -1,0 +1,20 @@
+<resources>
+    <style name="Theme.Orvix" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#8B9AFF</item>
+        <item name="colorPrimaryVariant">#5267E8</item>
+        <item name="colorOnPrimary">#10172B</item>
+        <item name="colorSecondary">#42D7C1</item>
+        <item name="colorSecondaryVariant">#20BFA9</item>
+        <item name="colorOnSecondary">#071B19</item>
+        <item name="colorAccent">#42D7C1</item>
+        <item name="colorSurface">#171F34</item>
+        <item name="colorOnSurface">#F4F6FF</item>
+        <item name="colorError">#FF8294</item>
+        <item name="android:colorAccent">#42D7C1</item>
+        <item name="android:windowBackground">#0D1222</item>
+        <item name="android:statusBarColor">#0D1222</item>
+        <item name="android:navigationBarColor">#0D1222</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">#F4F6FF</item>
+    </style>
+</resources>
